@@ -14,8 +14,13 @@ delegates that sentence, the repo, and any paths or constraints the user
 named. Launch both in parallel. They read the code and recommend how to
 build it. You check their claims against the code and write the plan.
 
-Use exactly these two roles. Do not add a third. Do not swap them. If the
-user names models, use those models. The roles stay these two.
+Use exactly these two roles. Do not add a third. Do not swap them. Read their
+models from `models.yaml` in the parent of the `skills` directory that
+contains this skill. Do not read a `models.yaml` in the target repo.
+`cybersecurity` uses the `investigate.cybersecurity` slot. `principal-sre`
+uses `investigate.principal-sre`. Pass `provider`, `model`, `fast`,
+`thinking`, and `context` through to the harness. If the user names models,
+use those models. The roles stay these two.
 
 - **Cybersecurity expert.** Trust boundaries, authn/z, secrets, injection,
   data exposure, and abuse of the proposed change. Name the risk and the
@@ -23,18 +28,15 @@ user names models, use those models. The roles stay these two.
 - **Principal SRE.** Failure modes, rollout and rollback, observability,
   load, and the blast radius of a bad deploy.
 
-In T3 Code, use `orchestrator_capabilities` to resolve the models, then
+In T3 Code, use `orchestrator_capabilities` to resolve the slots, then
 `delegate_task` to start one delegate per role in parallel. Elsewhere, use
 the harness's subagent tools. In Cursor, use `Task` with
-`subagent_type: generalPurpose`, both calls in one message. Do not use the
-`security-review` subagent. This is a design investigation, not a diff
-security review.
+`subagent_type: generalPurpose` and the listed model that matches the slot,
+both calls in one message. Do not use the `security-review` subagent. This is
+a design investigation, not a diff security review.
 
-Assign one strong model from each of two providers, the latest flagship from
-each, at high reasoning effort, so the two lenses are not the same model.
-The investigate request is the ask to pick those models. If you cannot reach
-a second provider, still run both roles, put the second role on an available
-model, and say so.
+If the file, a slot, or a field is missing, or the harness cannot run that
+model, report it and do not launch that role on another model.
 
 Each delegate is read-only and must not edit the checkout. Ask each for:
 
@@ -48,7 +50,8 @@ When a result arrives, check it against the code while the other delegate
 runs. Verify cited paths before you adopt a finding. Drop anything you
 cannot confirm. Do not edit files while they run.
 
-Write the plan in the final reply:
+Write the plan in the final reply. Run it through the `unslop` skill. Keep
+this section list:
 
 - The one-sentence question.
 - Each role's recommendation, with the model.

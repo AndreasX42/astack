@@ -41,33 +41,58 @@ for the steps under "Asking the user", such as production changes or data
 deletion. It also does not bypass a harness or system approval prompt if
 one appears.
 
+## Models
+
+Read `models.yaml` from the parent of the `skills` directory that contains
+this skill. Do not read a `models.yaml` in the target repo. The implementer
+uses the `full-send.implementer` slot. The reviewer uses `full-send.reviewer`.
+Pass `provider`, `model`, `fast`, `thinking`, and `context` through to the
+harness. In T3 Code, resolve the slot with `orchestrator_capabilities`, then
+`delegate_task`. Elsewhere, use the harness subagent tool. In Cursor, `Task`
+with `generalPurpose` and the listed model that matches the slot. If the user
+names a model, that name wins for that spawn. If the file, a slot, or a field
+is missing, or the harness cannot run that model, say so and do that part
+yourself. Do not pick a different model.
+
 ## Steps
 
-1. **Finish the change.** Complete the goal from the user's request with the
-   smallest change that works. Fix the case that happened, not every case
-   that could. If you are on the default branch, create a branch first.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Review it** on two axes before you file. There is no separate review
-   skill for this step.
-   - **Spec:** the diff does what the user asked, and does not add behavior
-     they did not ask for.
-   - **Standards:** the intended case is correct, and the diff follows this
-     repo's documented coding standards. Skip style unless it hides a bug.
-   Do the review yourself. If the harness can run one read-only reviewer
-   from a different provider, ask it those two questions and check every
-   finding against the code. A reviewer you cannot reach does not block the
-   PR. Run `council` only when the user asked for council.
-   Fix real bugs in the intended case. Prove each fix the same way as Proof.
-   Prefer deleting or narrowing code. Do not grow the diff to chase nits.
+You orchestrate. You do not implement the change. The implementer and the
+reviewer never run at the same time, and you do not edit the checkout while
+either of them runs.
+
+1. **Implement.** If you are on the default branch, create a branch first.
+   Spawn one writable subagent on `full-send.implementer`. Give it the user's
+   request, the task branch, and the scope rule: the smallest change that
+   works, the case that happened, not every case that could. This skill's
+   testing permission applies to it. It proves each change and returns the
+   command output, not a summary. It commits on the task branch. Commit
+   subjects and bodies go through the `unslop` skill. It does not file the
+   PR, babysit, merge, or push the default branch. Resume the same agent for
+   later fixes.
+2. **Prove it.** Proof is the command output the implementer returned. See
+   "Proof". If that output is missing, re-run the proof yourself before you
+   file.
+3. **Review it.** After the implementer returns, spawn one read-only subagent
+   on `full-send.reviewer` and tell it to follow the `code-review` skill. Pass
+   the user's request as the spec and the fixed point: the merge-base with the
+   default branch, including uncommitted work when that work is part of the
+   change. Tell it to run both axis agents on this same slot. Check every
+   finding against the code. Send only real bugs in the intended case back to
+   the implementer, and have it prove each fix. Prefer deleting or narrowing
+   code. Do not grow the diff to chase nits. A reviewer you cannot spawn does
+   not block the PR. Run `council` only when the user asked for council.
 4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Include a brief Verification note showing how you proved the
-   change (`Tests kept: none` is fine when no permanent test cleared the bar).
-5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
+   branch first. Conflict fixes go back to the implementer. Include a brief
+   Verification note showing how you proved the change (`Tests kept: none` is
+   fine when no permanent test cleared the bar).
+5. **Babysit the PR** with the `babysit-pr` skill. Send real findings and CI
+   failures back to the implementer. You push the task branch. Get proof for
+   each fix before you push it.
 6. **Merge** when the merge gate passes.
 7. **Report** in your final message: the PR link, the merge commit, your proof,
    the spec and standards outcome (what you fixed and what you declined),
-   and each decision you made for the user.
+   and each decision you made for the user. Run that report through the
+   `unslop` skill.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
@@ -77,8 +102,10 @@ Code that is `watch_pull_request`. If you stop before the merge, call
 
 ## Proof
 
-Proof is evidence you observed yourself in this session: command output, a
-reproduction, a screenshot. Use the most direct proof the change allows:
+Proof is command output, a reproduction, or a screenshot. The implementer's
+returned output counts. A summary without that output does not. If the output
+is missing, re-run the proof yourself before you file. Use the most direct
+proof the change allows:
 
 - Reproduce the original failure, apply the fix, then watch the same
   reproduction pass.

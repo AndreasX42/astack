@@ -1,0 +1,47 @@
+council:
+  - id: one
+    provider: xai
+    model: grok-4.7
+    fast: true
+    thinking: medium
+    context: 256k
+  - id: two
+    provider: xai
+    model: grok-4.7
+    fast: true
+    thinking: medium
+    context: 256k
+  - id: three
+    provider: xai
+    model: grok-4.7
+    fast: true
+    thinking: medium
+    context: 256k
+
+investigate:
+  cybersecurity:
+    provider: xai
+    model: grok-4.7
+    fast: true
+    thinking: medium
+    context: 256k
+  principal-sre:
+    provider: xai
+    model: grok-4.7
+    fast: true
+    thinking: medium
+    context: 256k
+
+full-send:
+  implementer:
+    provider: xai
+    model: grok-4.7
+    fast: true
+    thinking: medium
+    context: 256k
+  reviewer:
+    provider: xai
+    model: grok-4.7
+    fast: true
+    thinking: medium
+    context: 256k

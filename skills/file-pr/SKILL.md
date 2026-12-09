@@ -54,8 +54,10 @@ because it is newer than your training cutoff or unfamiliar. Use the harness
 name alone only when the harness does not expose a model identity, and never
 substitute another model's name.
 
-Before submission, check the title, description, quotes, and attachments for
-secrets and private details.
+Before submission, run the title and description through the `unslop` skill.
+Keep the Verification section, the Door and Blast radius lines, and the model
+line. Then check the title, description, quotes, and attachments for secrets
+and private details.
 
 Open a real PR rather than a draft so review bots run. If `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with

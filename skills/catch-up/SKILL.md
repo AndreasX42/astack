@@ -31,8 +31,9 @@ work is still needed or when dropping is a borderline call.
 ## 2A. DROP — close, notify, clean up, settle
 
 1. **Close:** Close this thread's open PR(s) and obsolete issues we opened,
-   with a one-line reason. If closing in favor of a teammate's *open* PR, leave
-   the shared bug/feature issue open for their PR to close.
+   with a one-line reason. Run that reason through the `unslop` skill. If
+   closing in favor of a teammate's *open* PR, leave the shared bug/feature
+   issue open for their PR to close.
 2. **Notify:** If closed in favor of a teammate's open PR, comment on their PR
    saying ours (link it) was closed in favor of theirs and asking them to let
    the user know directly if theirs won't merge.
@@ -63,7 +64,8 @@ These steps are the whole branch update.
    - With no PR yet, rebase a clean local branch onto latest base and leave
      dirty edits untouched.
 2. **ELI5:** Leave the thread unsettled and summarize in plain English so the
-   user can scan it in 15 seconds (no commit logs or diff play-by-play):
+   user can scan it in 15 seconds (no commit logs or diff play-by-play). Run
+   the summary through the `unslop` skill. Keep the four headings:
    - **What this is:** one sentence on the problem and why it still matters.
    - **Where it's at:** PR/issue link, what's built, rebase/rework status, and
      live CI/review state.

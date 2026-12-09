@@ -9,9 +9,12 @@ Do the same work as `full-send`, but stop with the PR ready for the user to merg
 Never merge it.
 
 Read [full-send](../full-send/SKILL.md) and follow its workflow, proof rules,
-review, and babysitting steps. An explicit "full stop" request authorizes that
-work without a separate "full send" request. That includes full-send's
-testing permission. A "full stop" request is the permission for the test
+review, and babysitting steps. The implementer does every code change. The
+reviewer is the read-only `code-review` subagent, including rechecks of
+behavior changes and meaningful conflict fixes before handoff. Fixes from
+those rechecks go back to the implementer. An explicit "full stop" request
+authorizes that work without a separate "full send" request. That includes
+full-send's testing permission. A "full stop" request is the permission for the test
 methods Proof needs, even when a project file says to ask first, for
 example before computer use. Use those methods directly. Its merge
 permission does not apply. The overrides below take precedence.
@@ -21,6 +24,8 @@ permission does not apply. The overrides below take precedence.
 You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
 this task's branch. Never merge, enable auto-merge, enter a merge queue, push
 to the default branch, bypass branch protection, or delegate those actions.
+The implementer inherits the same ban: no merge, no auto-merge, no merge
+queue, and no push to the default branch.
 
 Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. Report these changes. If you
@@ -44,4 +49,5 @@ without the user. If someone else merged it, report that instead.
 
 In T3 Code, call `unwatch_pull_request` before the handoff or a question.
 Report the PR link, final head, verdict, proof, reviewer outcome, and remaining
-risks. State whether the PR is still open and unmerged.
+risks. State whether the PR is still open and unmerged. Run that handoff
+through the `unslop` skill.
